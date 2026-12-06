@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Словарь сленга поколения Z — Велибеков Т. и Трапш Л. (РАНХиГС)</title>
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --surface-hover: #f8fafc;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+    --primary: #0f766e;
+    --primary-light: #ccfbf1;
+    --primary-dark: #115e59;
+    --bridge-bg: #e0f2fe;
+    --bridge-text: #0369a1;
+    --bridge-border: #bae6fd;
+    --wall-bg: #ffe4e6;
+    --wall-text: #be123c;
+    --wall-border: #fecdd3;
+    --hybrid-bg: #fef3c7;
+    --hybrid-text: #b45309;
+    --hybrid-border: #fde68a;
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    --radius: 12px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #1e293b;
+    --surface-hover: #263349;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --primary: #14b8a6;
+    --primary-light: #134e4a;
+    --primary-dark: #2dd4bf;
+    --bridge-bg: #0c4a6e;
+    --bridge-text: #7dd3fc;
+    --bridge-border: #0369a1;
+    --wall-bg: #4c0519;
+    --wall-text: #fda4af;
+    --wall-border: #881337;
+    --hybrid-bg: #451a03;
+    --hybrid-text: #fcd34d;
+    --hybrid-border: #78350f;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    line-height: 1.55;
+    transition: background-color 0.25s, color 0.25s;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .brand-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-main);
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  button:hover {
+    background: var(--surface-hover);
+    border-color: var(--primary);
+  }
+
+  button.btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  button.btn-primary:hover {
+    background: var(--primary-dark);
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .search-box {
+    flex: 1 1 300px;
+    position: relative;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 11px 16px 11px 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-main);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-box input:focus {
+    border-color: var(--primary);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 16px;
+    pointer-events: none;
+  }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+    border-radius: 20px;
+  }
+
+  .filter-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  .alphabet-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .letter-btn {
+    padding: 4px 8px;
+    font-size: 12px;
+    min-width: 28px;
+    justify-content: center;
+    border-radius: 6px;
+  }
+
+  .letter-btn.active {
+    background: var(--text-main);
+    color: var(--surface);
+    border-color: var(--text-main);
+  }
+
+  .stats-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0 16px;
+    font-size: 14px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 18px;
+    padding-bottom: 48px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .word-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+
+  .tag-bridge {
+    background: var(--bridge-bg);
+    color: var(--bridge-text);
+    border-color: var(--bridge-border);
+  }
+
+  .tag-wall {
+    background: var(--wall-bg);
+    color: var(--wall-text);
+    border-color: var(--wall-border);
+  }
+
+  .tag-hybrid {
+    background: var(--hybrid-bg);
+    color: var(--hybrid-text);
+    border-color: var(--hybrid-border);
+  }
+
+  .origin {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+
+  .meaning {
+    font-size: 14.5px;
+    margin-bottom: 14px;
+  }
+
+  .example-box {
+    background: var(--bg);
+    border-left: 3px solid var(--primary);
+    padding: 10px 12px;
+    border-radius: 0 8px 8px 0;
+    font-size: 13.5px;
+    margin-bottom: 12px;
+  }
+
+  .example-label {
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--primary);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .delete-btn {
+    padding: 3px 8px;
+    font-size: 11px;
+    color: var(--wall-text);
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .delete-btn:hover {
+    background: var(--wall-bg);
+  }
+
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 24px 16px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 480px;
+    padding: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  }
+
+  .modal h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 14px;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 48px 20px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px dashed var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div>
+        <span class="brand-badge">РАНХиГС • Проектный продукт 2026</span>
+        <h1>Словарь актуального сленга поколения Z</h1>
+        <p class="subtitle">Авторы проекта: <strong>Велибеков Тимур</strong> и <strong>Трапш Луман</strong> | «Сленг — мост или стена между нами и обществом»</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-primary" onclick="openModal()">+ Добавить слово</button>
+        <button onclick="exportJSON()" title="Скачать базу в JSON">📥 Экспорт</button>
+        <button onclick="resetWords()" title="Вернуть исходный список">↺ Сброс</button>
+        <button onclick="toggleTheme()" id="themeBtn">🌙 Тема</button>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Поиск по слову, значению или примеру..." oninput="render()">
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" data-cat="all" onclick="setCategory('all', this)">Все слова</button>
+        <button class="filter-btn" data-cat="bridge" onclick="setCategory('bridge', this)">🌉 Мост (компрессия)</button>
+        <button class="filter-btn" data-cat="wall" onclick="setCategory('wall', this)">🧱 Стена (ярлыки и шифр)</button>
+        <button class="filter-btn" data-cat="hybrid" onclick="setCategory('hybrid', this)">🎮 Гибриды и гейминг</button>
+      </div>
+    </div>
+
+    <div class="alphabet-bar" id="alphabetBar"></div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="stats-strip">
+    <span id="counterText">Показано слов: 0</span>
+    <span>Интерактивный толковый словарь для преодоления межпоколенческих барьеров</span>
+  </div>
+  <div class="grid" id="cardsGrid"></div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 <strong>Велибеков Тимур</strong>, <strong>Трапш Луман</strong> — Студенты Президентской академии (РАНХиГС).</p>
+    <p style="margin-top: 4px;">Разработано в рамках проектно-исследовательской работы по дисциплине «Русский язык как государственный».</p>
+  </div>
+</footer>
+
+<!-- Модальное окно добавления слова -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <h2>Добавить новое слово в словарь</h2>
+    <div class="form-group">
+      <label>Сленговое слово или выражение *</label>
+      <input type="text" id="newWord" placeholder="Например: Свэг">
+    </div>
+    <div class="form-group">
+      <label>Происхождение / этимология</label>
+      <input type="text" id="newOrigin" placeholder="Например: от англ. swag">
+    </div>
+    <div class="form-group">
+      <label>Категория в модели исследования</label>
+      <select id="newCat">
+        <option value="bridge">🌉 Мост (объединение и сжатие смыслов)</option>
+        <option value="wall">🧱 Стена (ироническая маркировка и шифр)</option>
+        <option value="hybrid">🎮 Гибриды и гейминг</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Значение (простыми словами) *</label>
+      <textarea id="newMeaning" rows="2" placeholder="Объясните смысл слова..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>Пример употребления в речи *</label>
+      <textarea id="newExample" rows="2" placeholder="Приведите живой пример предложения..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button onclick="closeModal()">Отмена</button>
+      <button class="btn-primary" onclick="saveNewWord()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const defaultWords = [
+  {
+    "word": "Имба / Имбовый",
+    "origin": "от англ. imbalanced — несбалансированный (гейминг)",
+    "category": "hybrid",
+    "meaning": "Нечто исключительно крутое, мощное или эффективное, превосходящее все аналоги по качеству.",
+    "example": "Этот новый тариф с безлимитным интернетом — просто имба!",
+    "stats": "10,2 млн упоминаний в РФ (1-е место, Brand Analytics 2025)"
+  },
+  {
+    "word": "Чекать / Чекнуть",
+    "origin": "от англ. to check — проверять",
+    "category": "hybrid",
+    "meaning": "Быстро проверить, посмотреть, проконтролировать или уточнить какую-либо информацию.",
+    "example": "Чекни расписание пар в личном кабинете, вроде первую отменили.",
+    "stats": "7,9 млн упоминаний в РФ (2-е место, Brand Analytics 2025)"
+  },
+  {
+    "word": "Рофл / Рофлить",
+    "origin": "от англ. аббревиатуры ROFL — Rolling On the Floor Laughing",
+    "category": "bridge",
+    "meaning": "Шутка, розыгрыш, ироничный прикол или реакция очень сильного смеха.",
+    "example": "Не воспринимай всерьез, он же просто рофлит над ситуацией.",
+    "stats": "4,9 млн упоминаний в РФ (3-е место, Brand Analytics 2025)"
+  },
+  {
+    "word": "Гостинг",
+    "origin": "от англ. ghosting (ghost — призрак)",
+    "category": "bridge",
+    "meaning": "Внезапное прекращение любого общения и игнорирование сообщений без объяснения причин.",
+    "example": "Мы отлично пообщались на встрече, а потом он ушел в полный гостинг.",
+    "stats": "Пример языковой компрессии (СПбГУ / ЮФУ)"
+  },
+  {
+    "word": "Бести",
+    "origin": "от англ. bestie (best friend — лучший друг)",
+    "category": "bridge",
+    "meaning": "Лучшая подруга или самый близкий друг, с которым разделяют все секреты.",
+    "example": "Пошли вечером в кофейню, бести, нужно срочно обсудить новости.",
+    "stats": "Пример языковой компрессии в коротких видео"
+  },
+  {
+    "word": "Вайб",
+    "origin": "от англ. vibe — вибрация, атмосфера",
+    "category": "bridge",
+    "meaning": "Особое настроение, эмоциональная атмосфера или энергетика, которую передает место, музыка или человек.",
+    "example": "У осенней Москвы вечером какой-то невероятно уютный вайб.",
+    "stats": "Высокая частотность в соцсетях РФ"
+  },
+  {
+    "word": "Кринж / Кринжовый",
+    "origin": "от англ. to cringe — съеживаться от неловкости",
+    "category": "wall",
+    "meaning": "Чувство острого «испанского стыда» и неловкости за чужие слова, поступки или неуместный контент.",
+    "example": "Когда лектор попытался пошутить старыми мемами, в аудитории повис лютый кринж.",
+    "stats": "Прямое заимствование, маркер оценки"
+  },
+  {
+    "word": "Ред-флаг",
+    "origin": "от англ. red flag — красный флаг",
+    "category": "wall",
+    "meaning": "Тревожный сигнал, признак токсичности или потенциальных проблем в поведении человека.",
+    "example": "Если человек грубит официантам на первом свидании — это очевидный ред-флаг.",
+    "stats": "Топ-4 слов года в РФ по версии «Грамота.ру» (2025)"
+  },
+  {
+    "word": "Делулу",
+    "origin": "сокр. от англ. delusional — бредовый, живущий в иллюзиях",
+    "category": "wall",
+    "meaning": "Человек с чрезмерно оторванным от реальности, наивно-оптимистичным или фанатичным восприятием мира.",
+    "example": "Надеяться выучить весь курс за одну ночь перед экзаменом — это чистый делулу.",
+    "stats": "Пример «закрытого шифра» (опросы ВЦИОМ)"
+  },
+  {
+    "word": "Нормис",
+    "origin": "от англ. normie — обычный, стандартный человек",
+    "category": "wall",
+    "meaning": "Ироничный ярлык для человека с мейнстримными вкусами и стандартным образом жизни, не выделяющегося из большинства.",
+    "example": "Он слушает только поп-музыку из чартов и не знает ни одного локального мема — типичный нормис.",
+    "stats": "Маркер иронического клеймения (2025)"
+  },
+  {
+    "word": "Пикми",
+    "origin": "от англ. pick me girl — «выбери меня»",
+    "category": "wall",
+    "meaning": "Ироничное клеймо для девушки, которая демонстративно противопоставляет себя другим женщинам ради мужского одобрения.",
+    "example": "Фразы в духе «я не как все девочки, я не крашусь и смотрю только футбол» звучат очень по-пикми.",
+    "stats": "Маркер иронического клеймения в ТикТоке и ВК"
+  },
+  {
+    "word": "Альтушка",
+    "origin": "от англ. alt — альтернатива",
+    "category": "wall",
+    "meaning": "Представительница современной интернет-субкультуры с ярким неформальным стилем (темный макияж, необычная одежда), противопоставляющая себя «нормисам».",
+    "example": "На концерте в центре города собралось очень много альтушек.",
+    "stats": "Популярный субкультурный мем Рунета"
+  },
+  {
+    "word": "Сигма",
+    "origin": "от греческой буквы Σ (концепция сигма-самца)",
+    "category": "bridge",
+    "meaning": "Независимый, харизматичный одиночка, который добивается успеха по своим правилам и не нуждается в одобрении толпы.",
+    "example": "Он спокойно выполнил весь проект в одиночку и ушел домой — настоящий сигма.",
+    "stats": "Широкое распространение в коротких видео"
+  },
+  {
+    "word": "Скуф / Скуфидон",
+    "origin": "от фамилии модератора форума «Двач» Алексея Скуфьина",
+    "category": "wall",
+    "meaning": "Ироничный ярлык для мужчины старше 30–35 лет, который запустил внешность, придерживается консервативных взглядов и проводит вечера за играми или ТВ.",
+    "example": "Если не начать ходить в зал и следить за гардеробом, к тридцати можно превратиться в скуфа.",
+    "stats": "Один из главных мемов Рунета 2024–2025 гг."
+  },
+  {
+    "word": "Тюбик",
+    "origin": "метафора (маленький, мягкий, «недожатый»)",
+    "category": "wall",
+    "meaning": "Ироничное обозначение инфантильного, неуверенного в себе или эмоционально недоступного молодого человека.",
+    "example": "Опять она влюбилась в очередного тюбика, который даже встречу нормально организовать не может.",
+    "stats": "Часть интернет-типологии мужчин (тюбик / масик / чечик)"
+  },
+  {
+    "word": "Масик",
+    "origin": "уменьш.-ласк. от «маленький», «милый»",
+    "category": "bridge",
+    "meaning": "Заботливый, надежный и эмоционально зрелый молодой человек или партнер, который всегда поддержит.",
+    "example": "Встретил после учебы с горячим кофе и зонтом — настоящий масик.",
+    "stats": "Позитивный маркер в молодежном дискурсе"
+  },
+  {
+    "word": "Чечик",
+    "origin": "искаж. от «человечек»",
+    "category": "wall",
+    "meaning": "Нейтрально-снисходительное обозначение случайного знакомого или парня, не вызывающего сильных эмоций.",
+    "example": "Да это просто какой-то рандомный чечик из параллельной группы написал.",
+    "stats": "Элемент ироничной категоризации людей"
+  },
+  {
+    "word": "Штрих",
+    "origin": "криминальный жаргон, переосмысленный в ТикТоке",
+    "category": "wall",
+    "meaning": "Сомнительный, резкий или непредсказуемый парень со странными намерениями.",
+    "example": "Держись подальше от этого штриха, он постоянно ищет неприятности.",
+    "stats": "Популярный ярлык в женском сегменте соцсетей"
+  },
+  {
+    "word": "Душнила / Душнить",
+    "origin": "от «душно» (тяжелая, невыносимая атмосфера)",
+    "category": "wall",
+    "meaning": "Занудный человек, который придирается к мелочам, читает нотации и портит всем настроение.",
+    "example": "Не душни, мы все поняли, что в презентации опечатка в запятой.",
+    "stats": "Универсальный способ закрыть спор"
+  },
+  {
+    "word": "Токсик / Токсичный",
+    "origin": "от англ. toxic — ядовитый",
+    "category": "wall",
+    "meaning": "Человек, который отравляет общение пассивной агрессией, манипуляциями, обесцениванием или постоянным негативом.",
+    "example": "В командном чате невозможно работать, когда там сидит один токсик.",
+    "stats": "Закрепилось в общеупотребительной речи"
+  },
+  {
+    "word": "База / Не база",
+    "origin": "калька с англ. based — основательный, верный",
+    "category": "wall",
+    "meaning": "Высшая оценка мнения или поступка, совпадающего с ценностями группы. «Не база» — ошибочная или устаревшая позиция.",
+    "example": "Сказать, что сон важнее ночной зубрежки — это абсолютная база.",
+    "stats": "Маркер разделения взглядов «свой — чужой»"
+  },
+  {
+    "word": "Дединсайд",
+    "origin": "от англ. dead inside — мертвый внутри",
+    "category": "wall",
+    "meaning": "Ироничное прозвище для подростка или геймера, демонстративно изображающего глубокую апатию, усталость от жизни и цинизм.",
+    "example": "Надел черный оверсайз-худи и сидит с грустным лицом — типичный дединсайд.",
+    "stats": "Пришло из комьюнити Dota 2 и аниме-культуры"
+  },
+  {
+    "word": "Симп / Симпить",
+    "origin": "от англ. simp — простофиля, угодник",
+    "category": "wall",
+    "meaning": "Человек, который проявляет чрезмерное, навязчивое обожание и готов на все ради внимания объекта симпатии.",
+    "example": "Он уже третий месяц лайкает все ее архивные фото и дарит подарки, хватит симпить.",
+    "stats": "Ироничное клеймо в соцсетях и стриминге"
+  },
+  {
+    "word": "Позер",
+    "origin": "от англ. poser — притворщик",
+    "category": "wall",
+    "meaning": "Человек, который притворяется фанатом какой-либо субкультуры, музыки или бренда ради моды, не разбираясь в сути.",
+    "example": "Купил футболку с логотипом Nirvana, но не знает ни одной их песни — чистый позер.",
+    "stats": "Маркер проверки «на подлинность»"
+  },
+  {
+    "word": "Стрем / Стремно",
+    "origin": "от жаргонного «стрем» (опасность, стыд)",
+    "category": "wall",
+    "meaning": "Нечто некрасивое, постыдное, некачественное или вызывающее дискомфорт (синоним слова «кринж»).",
+    "example": "Списывать чужую работу слово в слово — это полный стрем.",
+    "stats": "Высокая частотность в устной речи молодежи"
+  },
+  {
+    "word": "Криповый / Крипота",
+    "origin": "от англ. creepy — жуткий, пугающий",
+    "category": "wall",
+    "meaning": "Пугающий, странный, зловещий или вызывающий мурашки по коже.",
+    "example": "Этот заброшенный корпус вечером выглядит максимально крипово.",
+    "stats": "Адаптация английского прилагательного"
+  },
+  {
+    "word": "Газлайтинг",
+    "origin": "от англ. gaslighting (по названию пьесы «Газовый свет»)",
+    "category": "wall",
+    "meaning": "Форма психологической манипуляции, при которой человека заставляют сомневаться в собственной адекватности, памяти и восприятии реальности.",
+    "example": "Ты сам пообещал скинуть файлы вчера, не надо меня газлайтить, будто этого не было.",
+    "stats": "Психологический термин, ставший массовым сленгом"
+  },
+  {
+    "word": "Кэнселить / Культура отмены",
+    "origin": "от англ. to cancel — отменять",
+    "category": "wall",
+    "meaning": "Публичное осуждение и бойкот известной личности или бренда из-за неподобающих высказываний или поступков.",
+    "example": "После неудачного интервью блогера мгновенно закэнселили в комментариях.",
+    "stats": "Социокультурный феномен цифровой среды"
+  },
+  {
+    "word": "Бредкрамбинг",
+    "origin": "от англ. breadcrumbing — «хлебные крошки»",
+    "category": "wall",
+    "meaning": "Поведение в общении, когда человек периодически напоминает о себе редкими лайками или короткими сообщениями, не планируя реального сближения.",
+    "example": "Он не зовет гулять, но раз в две недели кидает огонечки на сторис — классический бредкрамбинг.",
+    "stats": "Пример узкоспециализированного сленга отношений"
+  },
+  {
+    "word": "Грин-флаг",
+    "origin": "от англ. green flag — зеленый флаг",
+    "category": "bridge",
+    "meaning": "Признак надежности, здорового отношения к жизни и безопасности в общении с человеком.",
+    "example": "Он всегда предупреждает заранее, если опаздывает — это огромный грин-флаг.",
+    "stats": "Антоним «ред-флага», символ доверия"
+  },
+  {
+    "word": "Жиза",
+    "origin": "сокр. от «жизненно»",
+    "category": "bridge",
+    "meaning": "Ситуация, настолько знакомая и близкая каждому, что вызывает мгновенное понимание и отклик.",
+    "example": "Когда будильник прозвенел, а ты закрыл глаза «на пять минут» и проспал две пары — лютая жиза.",
+    "stats": "Классика языковой компрессии в Рунете"
+  },
+  {
+    "word": "Пруф / Пруфы",
+    "origin": "от англ. proof — доказательство",
+    "category": "bridge",
+    "meaning": "Факты, скриншоты, ссылки или документы, подтверждающие правдивость сказанного.",
+    "example": "Звучит невероятно, но без пруфов в это никто не поверит.",
+    "stats": "Обязательный атрибут цифровой верификации"
+  },
+  {
+    "word": "Изи",
+    "origin": "от англ. easy — легко",
+    "category": "bridge",
+    "meaning": "Очень просто, без каких-либо усилий и проблем.",
+    "example": "Зачет по экономике сдали на изи, вопросы были базовые.",
+    "stats": "Универсальное слово сжатия смыслов"
+  },
+  {
+    "word": "Рил / Реально",
+    "origin": "от англ. real — действительно, по-настоящему",
+    "category": "bridge",
+    "meaning": "Выражение согласия, удивления или подтверждения истинности факта («правда?», «точно»). ",
+    "example": "— Нам завтра разрешили прийти ко второй паре. — Рил? Вот это подарок!",
+    "stats": "Максимальная редукция слова в переписках"
+  },
+  {
+    "word": "Сорян",
+    "origin": "искаж. от англ. sorry — извини",
+    "category": "bridge",
+    "meaning": "Неформальное, легкое извинение за небольшую оплошность или опоздание.",
+    "example": "Сорян, забыл прикрепить файл к прошлому письму, отправляю сейчас.",
+    "stats": "Снижение официальности в диалоге сверстников"
+  },
+  {
+    "word": "Краш / Крашиха",
+    "origin": "от англ. crush — влюбленность",
+    "category": "bridge",
+    "meaning": "Человек (знакомый или знаменитость), который вызывает сильную симпатию и восхищение.",
+    "example": "Этот актер из нового сериала — просто краш всего потока.",
+    "stats": "Вошло в топ молодежной лексики 2020-х"
+  },
+  {
+    "word": "Шипперить",
+    "origin": "от англ. relationship — отношения",
+    "category": "bridge",
+    "meaning": "Фантазировать о романтических отношениях между двумя людьми (вымышленными персонажами или знакомыми) и болеть за их пару.",
+    "example": "Весь курс шипперит Тимура и ту девушку с первого ряда, они отлично смотрятся вместе.",
+    "stats": "Пришло из фандом-культуры в повседневную речь"
+  },
+  {
+    "word": "Френдзона",
+    "origin": "от англ. friend zone — зона дружбы",
+    "category": "bridge",
+    "meaning": "Ситуация в отношениях, когда один человек испытывает романтические чувства, а другой воспринимает его исключительно как друга.",
+    "example": "Она сказала, что он ей «как брат» — всё, это официальная френдзона.",
+    "stats": "Устоявшийся термин в молодежной коммуникации"
+  },
+  {
+    "word": "Чилл / Чилить",
+    "origin": "от англ. to chill — прохлаждаться, расслабляться",
+    "category": "bridge",
+    "meaning": "Спокойно отдыхать, проводить время без напряжения и спешки.",
+    "example": "После защиты проекта можно весь вечер спокойно чилить дома.",
+    "stats": "Синоним перезагрузки и отдыха"
+  },
+  {
+    "word": "Флексить",
+    "origin": "от англ. to flex — хвастаться, демонстрировать",
+    "category": "bridge",
+    "meaning": "1) Демонстративно хвастаться успехами, брендовой одеждой или покупками. 2) Танцевать и веселиться под музыку.",
+    "example": "Выложил фото нового ноутбука в сторис — решил немного пофлексить.",
+    "stats": "Пришло из хип-хоп культуры"
+  },
+  {
+    "word": "Муд",
+    "origin": "от англ. mood — настроение",
+    "category": "bridge",
+    "meaning": "Текущее эмоциональное состояние, душевный настрой, часто иллюстрируемое картинкой или мемом.",
+    "example": "Кот, который спит посреди дня на учебниках — мой муд на всю сессию.",
+    "stats": "Популярная подпись к фотографиям в соцсетях"
+  },
+  {
+    "word": "Слэй",
+    "origin": "от англ. slay — сразить наповал, блестяще справиться",
+    "category": "bridge",
+    "meaning": "Выражение восторга от чьего-то безупречного внешнего вида, харизмы или блестящего выступления.",
+    "example": "Вышла на сцену и защитила проект без единой запинки — это чистый слэй!",
+    "stats": "Тренд коротких видео 2024–2025 гг."
+  },
+  {
+    "word": "Аура (+1000 ауры)",
+    "origin": "от греч. αὔρα — веяние; интернет-мем",
+    "category": "bridge",
+    "meaning": "Игровой способ оценки крутости или неловкости поступка: за удачное действие начисляются «очки ауры», за провал — снимаются.",
+    "example": "Ответил на сложный вопрос преподавателя с первой попытки: +1000 ауры.",
+    "stats": "Геймификация повседневных оценок"
+  },
+  {
+    "word": "ПОВ (POV)",
+    "origin": "от англ. Point of View — точка зрения",
+    "category": "bridge",
+    "meaning": "Формат подачи истории или видео от первого лица, позволяющий зрителю поставить себя на место героя ситуации.",
+    "example": "ПОВ: ты зашел в аудиторию за минуту до начала экзамена и понял, что забыл ручку.",
+    "stats": "Базовый тег для Reels, Shorts и Клипов VK"
+  },
+  {
+    "word": "Хайп / Хайпить",
+    "origin": "от англ. hype — шумиха, ажиотаж",
+    "category": "bridge",
+    "meaning": "Бурное обсуждение вокруг какого-либо события, тренда или персоны; стремление привлечь к себе внимание за счет громкой темы.",
+    "example": "Эта нейросеть сейчас на диком хайпе, о ней пишут все техноблогеры.",
+    "stats": "Интегрировано в медиа-дискурс"
+  },
+  {
+    "word": "ЛП / ЛД",
+    "origin": "аббревиатура от «лучшая подруга» / «лучший друг»",
+    "category": "bridge",
+    "meaning": "Максимально сжатое обозначение самого близкого друга в текстовой переписке.",
+    "example": "Скинул билеты на концерт своей ЛП, идем в субботу.",
+    "stats": "Аббревиатурная компрессия в мессенджерах"
+  },
+  {
+    "word": "Топ / Норм",
+    "origin": "от англ. top (вершина) и сокр. от «нормально»",
+    "category": "bridge",
+    "meaning": "Универсальные маркеры одобрения: «топ» — отлично, высший класс; «норм» — приемлемо, хорошо.",
+    "example": "— Как тебе новая обложка слайда? — Вообще топ, оставляем!",
+    "stats": "53,4 тыс. («топ») и 43,8 тыс. («норм») в выборке 2025 г."
+  },
+  {
+    "word": "Бот / ИИ / Нейронка",
+    "origin": "от англ. robot, AI и «нейронная сеть»",
+    "category": "hybrid",
+    "meaning": "Инструменты искусственного интеллекта и автоматизации, ставшие повседневными помощниками в учебе и общении.",
+    "example": "Сгенерировал структуру текста через нейронку, а потом доработал вручную.",
+    "stats": "Пиковая частотность по данным Big Data за 2025 г."
+  },
+  {
+    "word": "Скип / Скипнуть",
+    "origin": "от англ. to skip — пропустить",
+    "category": "hybrid",
+    "meaning": "Пропустить трек, рекламу, скучный этап или неинтересное предложение.",
+    "example": "Эту вводную главу можно смело скипнуть и перейти сразу к практике.",
+    "stats": "Гибридный глагол с русским суффиксом -ну-"
+  },
+  {
+    "word": "Юзать",
+    "origin": "от англ. to use — использовать",
+    "category": "hybrid",
+    "meaning": "Активно пользоваться какой-либо программой, сервисом, приемом или вещью.",
+    "example": "Для анализа текста мы юзали свежие отчеты Brand Analytics.",
+    "stats": "Классическая гибридная деривация"
+  },
+  {
+    "word": "Агриться",
+    "origin": "от англ. aggression / aggro (гейминг)",
+    "category": "hybrid",
+    "meaning": "Злиться, раздражаться, проявлять резкую агрессию в ответ на провокацию или критику.",
+    "example": "Не надо сразу агриться на замечания, давай спокойно все обсудим.",
+    "stats": "Перенос игровой механики в бытовую речь"
+  },
+  {
+    "word": "Баг / Фича",
+    "origin": "от англ. bug (ошибка) и feature (особенность)",
+    "category": "hybrid",
+    "meaning": "«Баг» — сбой или ошибка в системе; «фича» — полезная функция или странность, которую выдают за задумку.",
+    "example": "Это не баг в презентации, а дизайнерская фича!",
+    "stats": "ИТ-сленг, ставший общемолодежным"
+  },
+  {
+    "word": "Нерфить / Баффать",
+    "origin": "от англ. nerf (ослабить) и buff (усилить)",
+    "category": "hybrid",
+    "meaning": "Искусственно урезать чьи-то возможности («понерфить») или, наоборот, дать преимущество и поддержку («баффнуть»).",
+    "example": "Утренняя чашка кофе отлично баффает продуктивность перед первой парой.",
+    "stats": "Гейминг-метафора в повседневности"
+  },
+  {
+    "word": "АФК (AFK)",
+    "origin": "от англ. Away From Keyboard — отошел от клавиатуры",
+    "category": "hybrid",
+    "meaning": "Временно отсутствовать, выпасть из разговора или уйти по делам, оставаясь онлайн.",
+    "example": "Я на десять минут АФК, нужно сходить за распечатками.",
+    "stats": "Устойчивая игровая аббревиатура"
+  },
+  {
+    "word": "Скам / Заскамить",
+    "origin": "от англ. scam — мошенничество, афера",
+    "category": "hybrid",
+    "meaning": "Обман, развод на деньги или нечестное обещание; «заскамить» — обмануть.",
+    "example": "Не переходи по этой подозрительной ссылке, это стопроцентный скам.",
+    "stats": "Важный маркер цифровой безопасности"
+  },
+  {
+    "word": "Лутать / Лут",
+    "origin": "от англ. loot — добыча, трофеи",
+    "category": "hybrid",
+    "meaning": "Собирать полезные ресурсы, бонусы, знания или выгодные предложения.",
+    "example": "За участие в олимпиаде можно залутать дополнительные баллы при поступлении.",
+    "stats": "Гейминг-адаптация с русскими приставками"
+  },
+  {
+    "word": "Крафтить / Крафтовый",
+    "origin": "от англ. to craft — мастерить, создавать",
+    "category": "hybrid",
+    "meaning": "Создавать что-либо своими руками, собирать проект из отдельных элементов.",
+    "example": "Всю ночь крафтили слайд для защиты, зато получилось идеально.",
+    "stats": "Пришло из игр вроде Minecraft"
+  },
+  {
+    "word": "Бан / Забанить",
+    "origin": "от англ. ban — запрет",
+    "category": "hybrid",
+    "meaning": "Блокировка пользователя в чате/соцсети или полный запрет на какое-либо действие в жизни.",
+    "example": "За спам в общем чате группы можно быстро улететь в бан.",
+    "stats": "Ассимилированный интернет-термин"
+  },
+  {
+    "word": "Донат / Донатить",
+    "origin": "от англ. donate — жертвовать",
+    "category": "hybrid",
+    "meaning": "Добровольный денежный перевод автору контента, стримеру или покупка внутриигровых бонусов.",
+    "example": "Зрители задонатили стримеру на новый микрофон за один вечер.",
+    "stats": "Часть цифровой экономики Рунета"
+  },
+  {
+    "word": "Залипать",
+    "origin": "метафора (приклеиться взглядом)",
+    "category": "hybrid",
+    "meaning": "Долго и не отрываясь смотреть в экран смартфона, ленту коротких видео или задуматься о чем-то.",
+    "example": "Хотел зайти в соцсети на пять минут, но залип в ленту на два часа.",
+    "stats": "Характерный глагол медиапотребления зумеров"
+  },
+  {
+    "word": "Шеймить",
+    "origin": "от англ. to shame — стыдить",
+    "category": "hybrid",
+    "meaning": "Публично стыдить, осуждать или высмеивать человека за его внешность, вкусы или поведение.",
+    "example": "В современном обществе не принято шеймить людей за их хобби.",
+    "stats": "Гибридный глагол социального взаимодействия"
+  }
+];
+
+  let words = JSON.parse(localStorage.getItem('genz_dict_v2')) || [...defaultWords];
+  let currentCategory = 'all';
+  let currentLetter = 'ALL';
+
+  const catLabels = {
+    bridge: { text: '🌉 Мост', cls: 'tag-bridge' },
+    wall: { text: '🧱 Стена', cls: 'tag-wall' },
+    hybrid: { text: '🎮 Гибрид / Игры', cls: 'tag-hybrid' }
+  };
+
+  function saveToStorage() {
+    localStorage.setItem('genz_dict_v2', JSON.stringify(words));
+  }
+
+  function buildAlphabet() {
+    const bar = document.getElementById('alphabetBar');
+    const letters = [...new Set(words.map(w => w.word.trim()[0].toUpperCase()))].sort((a, b) => a.localeCompare(b, 'ru'));
+    let html = `<button class="letter-btn ${currentLetter === 'ALL' ? 'active' : ''}" onclick="setLetter('ALL')">Все</button>`;
+    letters.forEach(l => {
+      html += `<button class="letter-btn ${currentLetter === l ? 'active' : ''}" onclick="setLetter('${l}')">${l}</button>`;
+    });
+    bar.innerHTML = html;
+  }
+
+  function setLetter(letter) {
+    currentLetter = letter;
+    buildAlphabet();
+    render();
+  }
+
+  function setCategory(cat, btn) {
+    currentCategory = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  }
+
+  function render() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+    const grid = document.getElementById('cardsGrid');
+
+    const filtered = words.filter(item => {
+      const matchCat = currentCategory === 'all' || item.category === currentCategory;
+      const matchLetter = currentLetter === 'ALL' || item.word.trim()[0].toUpperCase() === currentLetter;
+      const matchQuery = !query ||
+        item.word.toLowerCase().includes(query) ||
+        item.meaning.toLowerCase().includes(query) ||
+        item.example.toLowerCase().includes(query) ||
+        (item.origin && item.origin.toLowerCase().includes(query));
+      return matchCat && matchLetter && matchQuery;
+    }).sort((a, b) => a.word.localeCompare(b.word, 'ru'));
+
+    document.getElementById('counterText').innerHTML = `Найдено выражений: <strong>${filtered.length}</strong> из ${words.length}`;
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <h3>Ничего не найдено</h3>
+          <p style="color: var(--text-muted); margin-top: 6px;">Попробуйте изменить поисковый запрос, сбросить букву алфавита или добавьте это слово сами.</p>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map((item) => {
+      const badge = catLabels[item.category] || catLabels.bridge;
+      const realIndex = words.indexOf(item);
+      return `
+        <article class="card">
+          <div>
+            <div class="card-header">
+              <h2 class="word-title">${escapeHtml(item.word)}</h2>
+              <span class="tag ${badge.cls}">${badge.text}</span>
+            </div>
+            ${item.origin ? `<div class="origin">${escapeHtml(item.origin)}</div>` : ''}
+            <p class="meaning">${escapeHtml(item.meaning)}</p>
+            <div class="example-box">
+              <span class="example-label">Пример в речи</span>
+              «${escapeHtml(item.example)}»
+            </div>
+          </div>
+          <div class="card-footer">
+            <span>${escapeHtml(item.stats || 'Словарь Рунета 2025–2026')}</span>
+            ${item.custom ? `<button class="delete-btn" onclick="deleteWord(${realIndex})">Удалить</button>` : ''}
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function openModal() {
+    document.getElementById('modalBackdrop').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modalBackdrop').classList.remove('open');
+  }
+
+  function saveNewWord() {
+    const word = document.getElementById('newWord').value.trim();
+    const origin = document.getElementById('newOrigin').value.trim();
+    const category = document.getElementById('newCat').value;
+    const meaning = document.getElementById('newMeaning').value.trim();
+    const example = document.getElementById('newExample').value.trim();
+
+    if (!word || !meaning || !example) {
+      alert('Пожалуйста, заполните слово, значение и пример!');
+      return;
+    }
+
+    words.unshift({
+      word,
+      origin: origin || 'добавлено авторами словаря',
+      category,
+      meaning,
+      example,
+      stats: 'Добавлено вручную',
+      custom: true
+    });
+
+    saveToStorage();
+    document.getElementById('newWord').value = '';
+    document.getElementById('newOrigin').value = '';
+    document.getElementById('newMeaning').value = '';
+    document.getElementById('newExample').value = '';
+    closeModal();
+    currentLetter = 'ALL';
+    buildAlphabet();
+    render();
+  }
+
+  function deleteWord(index) {
+    if (confirm('Удалить это слово из словаря?')) {
+      words.splice(index, 1);
+      saveToStorage();
+      buildAlphabet();
+      render();
+    }
+  }
+
+  function resetWords() {
+    if (confirm('Сбросить все ручные изменения и вернуть полную базовую коллекцию (60 слов)?')) {
+      words = [...defaultWords];
+      saveToStorage();
+      currentLetter = 'ALL';
+      currentCategory = 'all';
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector('[data-cat="all"]').classList.add('active');
+      buildAlphabet();
+      render();
+    }
+  }
+
+  function exportJSON() {
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(words, null, 2));
+    const dlAnchor = document.createElement('a');
+    dlAnchor.setAttribute("href", dataStr);
+    dlAnchor.setAttribute("download", "slovar_slenga_Z_2026.json");
+    document.body.appendChild(dlAnchor);
+    dlAnchor.click();
+    dlAnchor.remove();
+  }
+
+  function toggleTheme() {
+    const isDark = document.body.getAttribute('data-theme') === 'dark';
+    if (isDark) {
+      document.body.removeAttribute('data-theme');
+      document.getElementById('themeBtn').textContent = '🌙 Тема';
+    } else {
+      document.body.setAttribute('data-theme', 'dark');
+      document.getElementById('themeBtn').textContent = '☀️ Тема';
+    }
+  }
+
+  buildAlphabet();
+  render();
+</script>
+</body>
+</html>
